@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - CertifyPro</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Dashboard Header -->
+        <header class="dashboard-header">
+            <div class="container">
+                <a href="/" class="logo">
+                    <div class="logo-icon">📜</div>
+                    <span>CertifyPro</span>
+                </a>
+                <nav class="dashboard-nav">
+                    <a href="/" class="btn btn-outline btn-sm">View Site</a>
+                    <button class="btn btn-danger btn-sm" id="logoutBtn">Logout</button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <main class="dashboard-content">
+            <div class="container">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-card-icon total">📊</div>
+                        <div class="stat-card-info">
+                            <h3 id="totalCount">0</h3>
+                            <p>Total Applications</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon approved">✅</div>
+                        <div class="stat-card-info">
+                            <h3 id="approvedCount">0</h3>
+                            <p>Approved Certificates</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon pending">⏳</div>
+                        <div class="stat-card-info">
+                            <h3 id="pendingCount">0</h3>
+                            <p>Pending Applications</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon rejected">❌</div>
+                        <div class="stat-card-info">
+                            <h3 id="rejectedCount">0</h3>
+                            <p>Rejected Applications</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="dashboard-filters">
+                    <div class="filter-group">
+                        <input type="text" class="search-input" id="searchInput" placeholder="Search by name, email, college, or certificate no...">
+                        <select class="filter-select" id="statusFilter">
+                            <option value="all">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <button class="btn btn-secondary btn-sm" id="exportBtn">📥 Export to Excel</button>
+                        <button class="btn btn-primary btn-sm" id="refreshBtn">🔄 Refresh</button>
+                    </div>
+                </div>
+
+                <!-- Applications Table -->
+                <div class="applications-table-container">
+                    <table class="applications-table">
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Email</th>
+                                <th>Course</th>
+                                <th>Duration</th>
+                                <th>Status</th>
+                                <th>Certificate No</th>
+                                <th>Applied On</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="applicationsTableBody">
+                            <!-- Table rows will be injected here -->
+                        </tbody>
+                    </table>
+
+                    <!-- Empty State -->
+                    <div class="empty-state" id="emptyState" style="display: none;">
+                        <div class="empty-state-icon">📭</div>
+                        <h3>No Applications Found</h3>
+                        <p>There are no applications matching your criteria.</p>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination" id="pagination">
+                        <button class="pagination-btn" id="prevBtn" disabled>← Previous</button>
+                        <span class="pagination-info" id="paginationInfo">Page 1 of 1</span>
+                        <button class="pagination-btn" id="nextBtn" disabled>Next →</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- View Application Modal -->
+    <div class="modal-overlay" id="viewModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Application Details</h2>
+                <button class="modal-close" onclick="closeModal('viewModal')">×</button>
+            </div>
+            <div class="modal-body" id="viewModalBody">
+                <!-- Content will be injected -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline btn-sm" onclick="closeModal('viewModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reject Modal -->
+    <div class="modal-overlay" id="rejectModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Reject Application</h2>
+                <button class="modal-close" onclick="closeModal('rejectModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="rejectReason">Rejection Reason (Optional)</label>
+                    <textarea id="rejectReason" class="form-control" placeholder="Enter reason for rejection..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline btn-sm" onclick="closeModal('rejectModal')">Cancel</button>
+                <button class="btn btn-danger btn-sm" id="confirmRejectBtn">Confirm Rejection</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Delete Application</h2>
+                <button class="modal-close" onclick="closeModal('deleteModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this application? This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline btn-sm" onclick="closeModal('deleteModal')">Cancel</button>
+                <button class="btn btn-danger btn-sm" id="confirmDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

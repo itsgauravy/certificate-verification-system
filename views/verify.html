@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Certificate - CertifyPro</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar no-print">
+        <div class="container">
+            <a href="/" class="logo">
+                <div class="logo-icon">📜</div>
+                <span>CertifyPro</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/">Home</a></li>
+                <li><a href="/apply">Apply</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Verification Section -->
+    <section class="verify-page">
+        <div class="container">
+            <div class="verify-container">
+                <div class="verify-card">
+                    <div class="verify-icon">🔍</div>
+                    <h1>Certificate Verification</h1>
+                    <p>Enter the certificate number to verify its authenticity</p>
+
+                    <div class="verify-input-group no-print">
+                        <input type="text" id="certificateInput" placeholder="e.g., INT-2024-ABC123" maxlength="20">
+                        <button class="btn btn-primary" id="verifyBtn">Verify</button>
+                    </div>
+
+                    <!-- Verification Result -->
+                    <div class="verify-result" id="verifyResult">
+                        <!-- Results will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/verify.js"></script>
+</body>
+</html>
